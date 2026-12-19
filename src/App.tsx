@@ -5,8 +5,8 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ToastContainer } from './components/ToastContainer';
 import { AppProvider } from './context/AppContext';
+import { HomePage } from './pages/HomePage';
 
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
 const GalleryPage = lazy(() =>
   import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
 );

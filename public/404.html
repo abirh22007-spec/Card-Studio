@@ -6,12 +6,26 @@
     <title>কার্ড স্টুডিও বিডি</title>
     <script>
       (function () {
+        var knownRoutes = {
+          popular: true,
+          templates: true,
+          designs: true,
+          'my-designs': true,
+          resources: true,
+          'news-card': true,
+          'exam-routine': true,
+          creators: true,
+          login: true,
+          editor: true
+        };
         var path = window.location.pathname;
         var search = window.location.search || '';
         var hash = window.location.hash || '';
-        // Preserve GitHub Pages project repo base segment (e.g. /repo-name/)
         var segments = path.split('/').filter(Boolean);
-        var isProjectSite = window.location.hostname.endsWith('.github.io') && segments.length > 0;
+        var isProjectSite =
+          window.location.hostname.endsWith('.github.io') &&
+          segments.length > 0 &&
+          !knownRoutes[segments[0]];
         var base = isProjectSite ? '/' + segments[0] + '/' : '/';
         var route = isProjectSite ? '/' + segments.slice(1).join('/') : path;
         if (!hash) {
