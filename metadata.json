@@ -1,0 +1,6 @@
+{
+  "name": "কার্ড স্টুডিও বিডি — অনলাইন ডিজাইন স্টুডিও",
+  "description": "শুভেচ্ছা কার্ড, ফটো ফ্রেম, পোস্টার, নিউজ কার্ড এবং পরীক্ষার রুটিন তৈরির সম্পূর্ণ বাংলা অনলাইন ডিজাইন টুল।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,146 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 3 && email.size() <= 200 && email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && isValidEmail(data.email)
+        && data.provider in ['google', 'email']
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 600))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFavorite(data, userId, templateId) {
+      return data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.templateId is string
+        && data.templateId == templateId
+        && data.templateId.size() >= 1
+        && data.templateId.size() <= 100
+        && data.templateId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDesign(data, userId, designId) {
+      return data.id is string
+        && data.id == designId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 120
+        && data.category is string
+        && data.category.size() >= 1
+        && data.category.size() <= 40
+        && data.width is number
+        && data.width >= 100
+        && data.width <= 8000
+        && data.height is number
+        && data.height >= 100
+        && data.height <= 8000
+        && data.elementCount is number
+        && data.elementCount >= 0
+        && data.elementCount <= 500
+        && (!('templateId' in data) || (data.templateId is string && data.templateId.size() <= 100))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Private owner-only user profiles (PII isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && incoming().keys().hasAll(['uid', 'displayName', 'email', 'provider', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'provider', 'createdAt', 'updatedAt'])
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'provider', 'email', 'updatedAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Owner-only favorites subcollection
+      match /favorites/{templateId} {
+        allow get: if isValidId(userId) && isValidId(templateId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(templateId)
+          && isOwner(userId)
+          && incoming().keys().hasAll(['userId', 'templateId', 'createdAt'])
+          && incoming().keys().hasOnly(['userId', 'templateId', 'createdAt'])
+          && isValidFavorite(incoming(), userId, templateId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(templateId) && isOwner(userId);
+      }
+
+      // Owner-only saved design metadata subcollection
+      match /designs/{designId} {
+        allow get: if isValidId(userId) && isValidId(designId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(designId)
+          && isOwner(userId)
+          && incoming().keys().hasAll(['id', 'ownerId', 'title', 'category', 'width', 'height', 'elementCount', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['id', 'ownerId', 'title', 'category', 'width', 'height', 'templateId', 'elementCount', 'createdAt', 'updatedAt'])
+          && isValidDesign(incoming(), userId, designId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(designId)
+          && isOwner(userId)
+          && isValidDesign(incoming(), userId, designId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'width', 'height', 'templateId', 'elementCount', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(designId) && isOwner(userId);
+      }
+    }
+  }
+}
