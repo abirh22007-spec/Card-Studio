@@ -10,6 +10,10 @@ export type CategoryId =
   | 'news'
   | 'poster'
   | 'routine'
+  | 'weather'
+  | 'quiz'
+  | 'factcheck'
+  | 'birthday-video'
   | 'misc';
 
 export type FrameShape = 'rect' | 'rounded' | 'circle' | 'arch';

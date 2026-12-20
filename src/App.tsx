@@ -22,6 +22,9 @@ const NewsCardLauncherPage = lazy(() =>
 const ExamRoutinePage = lazy(() =>
   import('./pages/ExamRoutinePage').then((m) => ({ default: m.ExamRoutinePage }))
 );
+const BirthdayVideoPage = lazy(() =>
+  import('./pages/BirthdayVideoPage').then((m) => ({ default: m.BirthdayVideoPage }))
+);
 const ResourceHubPage = lazy(() =>
   import('./pages/QuickStudioPage').then((m) => ({ default: m.ResourceHubPage }))
 );
@@ -126,6 +129,14 @@ export default function App() {
                 element={
                   <Layout>
                     <ExamRoutinePage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/birthday-video"
+                element={
+                  <Layout>
+                    <BirthdayVideoPage />
                   </Layout>
                 }
               />

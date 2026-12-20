@@ -1,15 +1,19 @@
 import {
   Cake,
   CalendarDays,
+  CloudRain,
   Flag,
   Gift,
   HeartHandshake,
+  HelpCircle,
   Layers,
   LayoutGrid,
   Megaphone,
   MoonStar,
   Newspaper,
+  ShieldCheck,
   ThumbsUp,
+  Video,
   Vote,
 } from 'lucide-react';
 import { CategoryMeta } from '../data/categories';
@@ -42,6 +46,14 @@ export function CategoryChipIcon({
       return <Megaphone className={className} />;
     case 'CalendarDays':
       return <CalendarDays className={className} />;
+    case 'CloudRain':
+      return <CloudRain className={className} />;
+    case 'HelpCircle':
+      return <HelpCircle className={className} />;
+    case 'ShieldCheck':
+      return <ShieldCheck className={className} />;
+    case 'Video':
+      return <Video className={className} />;
     case 'Layers':
       return <Layers className={className} />;
     default:

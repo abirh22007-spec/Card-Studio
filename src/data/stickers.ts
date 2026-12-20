@@ -80,6 +80,54 @@ const RAW_STICKERS: StickerDef[] = [
     category: 'election',
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#0B5D1E" stroke="#FDE047" stroke-width="5"/><path d="M36 62l16 16 32-36" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   },
+  {
+    id: 'weather-rain',
+    label: 'বৃষ্টি ও মেঘ আইকন',
+    category: 'decor',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130"><circle cx="96" cy="40" r="22" fill="#FBBF24"/><path d="M34 80h74a22 22 0 0 0 2-44 30 30 0 0 0-58-6 24 24 0 0 0-18 50z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="3"/><line x1="46" y1="92" x2="38" y2="114" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round"/><line x1="72" y1="92" x2="64" y2="114" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round"/><line x1="98" y1="92" x2="90" y2="114" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round"/></svg>`,
+  },
+  {
+    id: 'weather-storm',
+    label: 'ঝড় ও বজ্রপাত আইকন',
+    category: 'decor',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130"><path d="M30 74h80a22 22 0 0 0 2-44 32 32 0 0 0-62-4 24 24 0 0 0-20 48z" fill="#334155" stroke="#94A3B8" stroke-width="3"/><polygon points="74,64 52,96 70,96 60,126 94,86 74,86" fill="#FACC15" stroke="#B45309" stroke-width="2"/></svg>`,
+  },
+  {
+    id: 'weather-sun',
+    label: 'তাপমাত্রা ও সূর্য',
+    category: 'decor',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="28" fill="#F59E0B" stroke="#FEF08A" stroke-width="4"/><g stroke="#F59E0B" stroke-width="6" stroke-linecap="round"><line x1="60" y1="10" x2="60" y2="22"/><line x1="60" y1="98" x2="60" y2="110"/><line x1="10" y1="60" x2="22" y2="60"/><line x1="98" y1="60" x2="110" y2="60"/><line x1="25" y1="25" x2="34" y2="34"/><line x1="86" y1="86" x2="95" y2="95"/><line x1="95" y1="25" x2="86" y2="34"/><line x1="34" y1="86" x2="25" y2="95"/></g></svg>`,
+  },
+  {
+    id: 'power-alert',
+    label: 'বিদ্যুৎ/সতর্কতা আইকন',
+    category: 'badge',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 120"><polygon points="65,8 122,110 8,110" fill="#F59E0B" stroke="#FEF3C7" stroke-width="5" stroke-linejoin="round"/><polygon points="71,38 50,74 65,74 58,98 84,64 68,64" fill="#0F172A"/></svg>`,
+  },
+  {
+    id: 'quiz-badge',
+    label: 'কুইজ ও পোল ব্যাজ',
+    category: 'badge',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68"><rect width="220" height="68" rx="34" fill="#F59E0B"/><rect x="5" y="5" width="210" height="58" rx="29" fill="none" stroke="#FFFFFF" stroke-width="3"/><text x="110" y="45" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-weight="800" font-size="30" fill="#0F172A">আজকের কুইজ?</text></svg>`,
+  },
+  {
+    id: 'stamp-true',
+    label: 'সত্য (TRUE) স্ট্যাম্প',
+    category: 'badge',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100"><rect x="6" y="6" width="228" height="88" rx="14" fill="rgba(22,163,74,0.14)" stroke="#16A34A" stroke-width="8"/><rect x="16" y="16" width="208" height="68" rx="9" fill="none" stroke="#16A34A" stroke-width="3" stroke-dasharray="10 6"/><text x="120" y="56" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-weight="800" font-size="38" fill="#15803D">✓ সত্য</text><text x="120" y="79" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="16" letter-spacing="4" fill="#15803D">VERIFIED TRUE</text></svg>`,
+  },
+  {
+    id: 'stamp-fake',
+    label: 'মিথ্যা (FAKE) স্ট্যাম্প',
+    category: 'badge',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100"><rect x="6" y="6" width="228" height="88" rx="14" fill="rgba(220,38,38,0.14)" stroke="#DC2626" stroke-width="8"/><rect x="16" y="16" width="208" height="68" rx="9" fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="10 6"/><text x="120" y="56" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-weight="800" font-size="38" fill="#DC2626">✕ মিথ্যা</text><text x="120" y="79" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="16" letter-spacing="4" fill="#DC2626">FAKE NEWS</text></svg>`,
+  },
+  {
+    id: 'stamp-rumor',
+    label: 'গুজব (RUMOR) স্ট্যাম্প',
+    category: 'badge',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100"><rect x="6" y="6" width="228" height="88" rx="14" fill="rgba(217,119,6,0.16)" stroke="#D97706" stroke-width="8"/><rect x="16" y="16" width="208" height="68" rx="9" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="10 6"/><text x="120" y="56" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-weight="800" font-size="38" fill="#B45309">⚠ গুজব</text><text x="120" y="79" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="16" letter-spacing="4" fill="#B45309">MISLEADING</text></svg>`,
+  },
 ];
 
 export const STICKERS = RAW_STICKERS.map((s) => ({

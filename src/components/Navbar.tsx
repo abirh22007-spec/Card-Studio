@@ -19,9 +19,9 @@ import { Logo } from './Logo';
 const NAV_ITEMS = [
   { to: '/', label: 'হোম' },
   { to: '/templates', label: 'টেমপ্লেট' },
-  { to: '/popular', label: 'জনপ্রিয়' },
   { to: '/news-card', label: 'নিউজ কার্ড' },
   { to: '/exam-routine', label: 'রুটিন' },
+  { to: '/birthday-video', label: 'উইশ ভিডিও' },
   { to: '/resources', label: 'রিসোর্স' },
 ];
 

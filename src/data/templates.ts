@@ -1,5 +1,6 @@
 import { TemplateDef } from '../types/design';
 import { EXTRA_TEMPLATES } from './extraTemplates';
+import { SPECIAL_TEMPLATES } from './specialTemplates';
 import { STICKERS } from './stickers';
 
 const getSticker = (id: string) => STICKERS.find((s) => s.id === id)?.dataUrl || STICKERS[0].dataUrl;
@@ -2299,6 +2300,7 @@ export const TEMPLATES: TemplateDef[] = [
     ],
   },
   ...EXTRA_TEMPLATES,
+  ...SPECIAL_TEMPLATES,
 ];
 
 export const HERO_COLLAGE_IDS = [

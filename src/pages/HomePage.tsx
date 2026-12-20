@@ -57,7 +57,10 @@ export function HomePage() {
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = TEMPLATES.filter((t) => {
-      const catMatch = activeCategory === 'all' || t.category === activeCategory;
+      const catMatch =
+        activeCategory === 'all' ||
+        t.category === activeCategory ||
+        (activeCategory === 'birthday-video' && t.category === 'birthday');
       const qMatch =
         !q ||
         t.title.toLowerCase().includes(q) ||

@@ -78,6 +78,9 @@ function createBlankDoc(category: CategoryId = 'misc'): DesignDocument {
     news: { title: 'কাস্টম নিউজ কার্ড', headline: 'এখানে ব্রেকিং নিউজ শিরোনাম লিখুন', from: '#0F172A', to: '#1E293B', textColor: '#FDE047', w: 1080, h: 1080, presetId: 'fb-post' },
     poster: { title: 'কাস্টম A4 পোস্টার', headline: 'আপনার পোস্টারের শিরোনাম', from: '#EEF2FF', to: '#E0E7FF', textColor: '#1E3A8A', w: 1240, h: 1754, presetId: 'a4-portrait' },
     routine: { title: 'কাস্টম পরীক্ষার রুটিন', headline: 'পরীক্ষার সময়সূচি ২০২৬', from: '#F8FAFC', to: '#E0F2FE', textColor: '#0C4A6E', w: 1240, h: 1754, presetId: 'a4-portrait' },
+    weather: { title: 'কাস্টম আবহাওয়া ও সতর্কতা কার্ড', headline: 'আজকের আবহাওয়া ও সতর্কতা', from: '#0C4A6E', to: '#0284C7', textColor: '#FDE047', w: 1080, h: 1080, presetId: 'fb-post' },
+    quiz: { title: 'কাস্টম কুইজ ও পোল কার্ড', headline: 'আজকের কুইজ প্রশ্ন লিখুন?', from: '#4C1D95', to: '#7C3AED', textColor: '#FDE047', w: 1080, h: 1080, presetId: 'fb-post' },
+    factcheck: { title: 'কাস্টম ফ্যাক্ট চেক কার্ড', headline: 'ফ্যাক্ট চেক রিপোর্ট', from: '#FEF2F2', to: '#FEE2E2', textColor: '#B91C1C', w: 1080, h: 1080, presetId: 'fb-post' },
   };
   const cfg = presets[category] || {
     title: 'নতুন কাস্টম ডিজাইন',

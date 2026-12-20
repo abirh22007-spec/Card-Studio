@@ -17,6 +17,10 @@ export interface CategoryMeta {
     | 'Newspaper'
     | 'Megaphone'
     | 'CalendarDays'
+    | 'CloudRain'
+    | 'HelpCircle'
+    | 'ShieldCheck'
+    | 'Video'
     | 'Layers';
   accent: string;
 }
@@ -109,6 +113,38 @@ export const CATEGORIES: CategoryMeta[] = [
     description: 'স্কুল, কলেজ, মাদ্রাসা ও কোচিং রুটিন',
     icon: 'CalendarDays',
     accent: '#0284C7',
+  },
+  {
+    id: 'weather',
+    label: 'আবহাওয়া ও সতর্কতা',
+    shortLabel: 'আবহাওয়া',
+    description: 'তাপমাত্রা, বৃষ্টি, ঝড় ও লোডশেডিং আপডেট কার্ড',
+    icon: 'CloudRain',
+    accent: '#0369A1',
+  },
+  {
+    id: 'quiz',
+    label: 'কুইজ ও পোল',
+    shortLabel: 'কুইজ ও পোল',
+    description: 'প্রশ্ন ও A, B, C, D অপশনযুক্ত এনগেজমেন্ট কার্ড',
+    icon: 'HelpCircle',
+    accent: '#7C3AED',
+  },
+  {
+    id: 'factcheck',
+    label: 'ফ্যাক্ট চেক',
+    shortLabel: 'ফ্যাক্ট চেক',
+    description: 'সত্য, মিথ্যা ও গুজব স্ট্যাম্পযুক্ত যাচাই কার্ড',
+    icon: 'ShieldCheck',
+    accent: '#DC2626',
+  },
+  {
+    id: 'birthday-video',
+    label: 'জন্মদিনের ভিডিও',
+    shortLabel: 'উইশ ভিডিও',
+    description: 'অ্যানিমেটেড জন্মদিনের উইশ ভিডিও তৈরি ও ডাউনলোড',
+    icon: 'Video',
+    accent: '#DB2777',
   },
   {
     id: 'misc',

@@ -36,7 +36,10 @@ export function GalleryPage({ mode }: GalleryPageProps) {
     const q = search.trim().toLowerCase();
     const list = TEMPLATES.filter((t) => {
       if (mode === 'popular' && !t.isPopular) return false;
-      const catMatch = category === 'all' || t.category === category;
+      const catMatch =
+        category === 'all' ||
+        t.category === category ||
+        (category === 'birthday-video' && t.category === 'birthday');
       const qMatch =
         !q ||
         t.title.toLowerCase().includes(q) ||
